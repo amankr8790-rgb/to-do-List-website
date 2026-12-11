@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Dayflow helps you plan, prioritize, and complete your daily tasks.">
+  <title>Dayflow | Your daily planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Task navigation">
+      <a class="brand" href="#" aria-label="Dayflow home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>dayflow</span>
+      </a>
+
+      <section class="progress-card" aria-labelledby="progress-title">
+        <p class="eyebrow" id="progress-title">YOUR PROGRESS</p>
+        <div class="ring" id="ring" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="percent">0%</span>
+        </div>
+        <p id="summary" aria-live="polite">0 of 0 tasks completed</p>
+      </section>
+
+      <nav class="views" id="views" aria-label="Task views">
+        <p class="eyebrow">WORKSPACE</p>
+        <button class="view-button active" type="button" data-view="all" aria-pressed="true">
+          <span class="view-icon" aria-hidden="true">▦</span><span>All tasks</span><span class="view-count" id="count-all" data-count="all">0</span>
+        </button>
+        <button class="view-button" type="button" data-view="today" aria-pressed="false">
+          <span class="view-icon" aria-hidden="true">◷</span><span>Today</span><span class="view-count" id="count-today" data-count="today">0</span>
+        </button>
+        <button class="view-button" type="button" data-view="upcoming" aria-pressed="false">
+          <span class="view-icon" aria-hidden="true">↗</span><span>Upcoming</span><span class="view-count" id="count-upcoming" data-count="upcoming">0</span>
+        </button>
+        <button class="view-button" type="button" data-view="overdue" aria-pressed="false">
+          <span class="view-icon" aria-hidden="true">!</span><span>Overdue</span><span class="view-count" id="count-overdue" data-count="overdue">0</span>
+        </button>
+        <button class="view-button" type="button" data-view="done" aria-pressed="false">
+          <span class="view-icon" aria-hidden="true">✓</span><span>Completed</span><span class="view-count" id="count-done" data-count="done">0</span>
+        </button>
+      </nav>
+
+      <button class="theme-button" id="theme" type="button">Switch to dark mode</button>
+      <p class="sidebar-footer">A little progress, every day.</p>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow" id="date"></p>
+          <h1 id="greeting">Good day</h1>
+          <p class="header-subtitle">Make space for what matters today.</p>
+        </div>
+        <span class="header-badge" aria-hidden="true">✦</span>
+      </header>
+
+      <section class="composer panel" aria-labelledby="composer-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLAN YOUR DAY</p>
+            <h2 id="composer-title">Add a task</h2>
+          </div>
+        </div>
+        <form id="form">
+          <label class="sr-only" for="title">Task title</label>
+          <input id="title" class="wide title-input" placeholder="What would you like to get done?" required maxlength="100" autocomplete="off">
+          <label class="sr-only" for="notes">Task details</label>
+          <textarea id="notes" class="wide" placeholder="Add a few details (optional)" rows="2"></textarea>
+          <label class="sr-only" for="category">Category</label>
+          <select id="category">
+            <option>Study</option><option>Personal</option><option>Work</option><option>Health</option>
+          </select>
+          <label class="sr-only" for="priority">Priority</label>
+          <select id="priority">
+            <option>High</option><option selected>Medium</option><option>Low</option>
+          </select>
+          <label class="sr-only" for="due">Due date</label>
+          <input type="date" id="due">
+          <button class="primary-button" id="submit" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+        </form>
+      </section>
+
+      <section class="task-section" aria-labelledby="tasks-title">
+        <div class="task-heading">
+          <div>
+            <p class="eyebrow">YOUR LIST</p>
+            <h2 id="tasks-title">Tasks</h2>
+          </div>
+        </div>
+        <div class="tools" role="search">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search tasks</span>
+            <input type="search" id="search" placeholder="Search your tasks">
+          </label>
+          <label class="sr-only" for="filterCategory">Filter by category</label>
+          <select id="filterCategory">
+            <option value="">All categories</option>
+            <option>Study</option><option>Personal</option><option>Work</option><option>Health</option>
+          </select>
+          <label class="sr-only" for="sort">Sort tasks</label>
+          <select id="sort">
+            <option value="new">Newest first</option>
+            <option value="due">Due date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+        <ul id="list" aria-live="polite" aria-label="Tasks"></ul>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message">Task deleted</span>
+    <button id="undo" type="button">Undo</button>
+  </div>
+</body>
+</html>
